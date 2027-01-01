@@ -242,7 +242,18 @@ python3 bootweb_menu.py   # 先选机型，再选原厂 telnet / OpenWrt SSH
 - OpenWrt SSH 认证优先密钥（`ssh-copy-id root@192.168.1.1`）；没有密钥时菜单会交互提示密码（`sshpass` 或 OpenSSH askpass），也支持 `export F7005_SSH_PASS=...`，不会把密码写进脚本。
 - env 写坏只能 TTL；失败兜底仍是 TTL + TFTP initramfs，见教程第三至六章。
 
-## 命令行工具
+## Web 向导与命令行工具
+
+### flash_web.py（推荐：本地 Web 一键刷机向导）
+
+零第三方依赖（仅 Python 3.10+ 标准库），默认只监听本机 `127.0.0.1:8088`，把开启/固化 Telnet、出厂状态与 `192.168.9.x` 网段冲突预检、硬件巡检、备份 `env` 与前 7 MiB 原厂分区、回读 MD5 校验刷入 `bootweb` / `env` 以及探测/刷入 ZWRT 整合成 5 步网页向导（默认聚焦 `F7005MV3`）：
+
+```bash
+cd flash-script
+python3 flash_web.py        # 或 ./start_web.sh（启动后自动打开浏览器）
+```
+
+> 可选参数：`--listen 127.0.0.1:8088`、`--no-browser`。
 
 ### bootweb_menu.py
 
